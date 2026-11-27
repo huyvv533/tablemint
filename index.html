@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TableMint Pro — Export Any Web Table or Repeating List to Excel (.xlsx), CSV &amp; Notion</title>
+  <meta name="description" content="Manifest V3 Chrome Side Panel extension to extract HTML tables and div-based card lists to native Excel (.xlsx), Google Sheets, Notion Markdown, and JSON.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://huyvv533.github.io/tablemint/">
+  <meta property="og:title" content="TableMint Pro — Turn Any Web Table or Product List Into Clean Excel (.xlsx)">
+  <meta property="og:description" content="100% local Chrome Side Panel: Auto-detects merged tables &amp; repeating card lists, merges multiple pages, and exports native .xlsx, CSV &amp; Notion Markdown.">
+  <meta property="og:image" content="https://huyvv533.github.io/tablemint/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TableMint Pro — Web Tables &amp; Lists to Excel (.xlsx) in 1 Click">
+  <meta name="twitter:image" content="https://huyvv533.github.io/tablemint/og-cover.png">
+  <style>
+    :root {
+      --pearl: #FFFFFF;
+      --canvas: #F8FAFC;
+      --azure: #0284C7;
+      --azure-bright: #0EA5E9;
+      --azure-tint: #E0F2FE;
+      --gold: #F59E0B;
+      --gold-bright: #FBBF24;
+      --gold-tint: #FEF3C7;
+      --emerald: #10B981;
+      --emerald-dark: #059669;
+      --emerald-tint: #ECFDF5;
+      --ink: #0F172A;
+      --body: #334155;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 15% 8%, rgba(16, 185, 129, 0.10), transparent 36%),
+        radial-gradient(circle at 85% 12%, rgba(2, 132, 199, 0.10), transparent 36%),
+        var(--canvas);
+      line-height: 1.6;
+    }
+    :where(a:any-link, button):focus-visible { outline: 3px solid var(--azure); outline-offset: 3px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    .site-header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px) saturate(170%);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; min-height: 68px; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 18px; }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 11px;
+      background: linear-gradient(135deg, var(--emerald-dark), var(--azure));
+      color: #FFF; display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.25);
+    }
+    .btn-gold, .btn-azure {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 10px 22px; border-radius: 12px; font-weight: 800; font-size: 14.5px;
+      text-decoration: none; cursor: pointer; transition: transform 200ms var(--spring);
+    }
+    .btn-gold { background: linear-gradient(135deg, var(--gold-bright), var(--gold)); color: var(--ink); border: 1px solid #D97706; box-shadow: 0 10px 24px rgba(245, 158, 11, 0.24); }
+    .btn-azure { background: linear-gradient(135deg, var(--azure), var(--azure-bright)); color: #FFF; border: 0; box-shadow: 0 10px 24px rgba(2, 132, 199, 0.24); }
+    .btn-gold:hover, .btn-azure:hover { transform: translateY(-2px); }
+
+    .hero { padding: 64px 0 42px; text-align: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; background: var(--pearl);
+      border: 1px solid rgba(16, 185, 129, 0.4); padding: 6px 14px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; color: var(--emerald-dark); margin-bottom: 18px;
+    }
+    .hero h1 { margin: 0 auto 16px; max-width: 820px; font-size: clamp(32px, 5vw, 52px); line-height: 1.12; letter-spacing: -0.03em; font-weight: 850; }
+    .grad { background: linear-gradient(90deg, var(--emerald-dark), var(--azure), var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { max-width: 680px; margin: 0 auto 26px; font-size: 18px; color: var(--body); }
+    .ctas { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+
+    .studio {
+      margin: 28px 0 60px; background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px) saturate(170%); border-radius: 22px;
+      border: 1px solid rgba(2, 132, 199, 0.25); padding: 24px;
+      box-shadow: 0 24px 56px rgba(15, 23, 42, 0.08);
+      display: grid; grid-template-columns: 1fr 1.05fr; gap: 24px;
+    }
+    @media (max-width: 860px) { .studio { grid-template-columns: 1fr; } }
+    .pane { background: var(--canvas); border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
+    .sample-btn {
+      width: 100%; text-align: left; padding: 14px; margin-bottom: 10px;
+      border-radius: 12px; border: 1px solid var(--border); background: #FFF;
+      cursor: pointer; transition: transform 180ms var(--spring), border-color 180ms var(--spring);
+    }
+    .sample-btn:hover { transform: translateY(-2px); }
+    .sample-btn.active { border: 2px solid var(--emerald-dark); background: var(--emerald-tint); }
+    .out-pane { background: #0F172A; color: #F8FAFC; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; }
+    .tabs { display: flex; gap: 8px; border-bottom: 1px solid #1E293B; margin-bottom: 12px; }
+    .tabs [role="tab"] {
+      position: relative; background: none; border: 0; color: #94A3B8;
+      padding: 8px 12px 10px; font-weight: 700; cursor: pointer;
+    }
+    .tabs [role="tab"][aria-selected="true"] { color: #34D399; }
+    .tabs [role="tab"][aria-selected="true"]::after {
+      content: ""; position: absolute; inset: auto 6px 0; border-block-end: 3px solid var(--gold-bright);
+    }
+    pre.sim {
+      margin: 0; padding: 14px; border-radius: 12px; background: #020617;
+      border: 1px solid #1E293B; font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12.5px; line-height: 1.55; white-space: pre-wrap; min-height: 220px;
+    }
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px; max-width: 780px; margin: 36px auto 64px;
+    }
+    .p-card { background: #FFF; border: 1px solid var(--border); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; }
+    .p-card.featured { border: 2px solid var(--emerald-dark); box-shadow: 0 20px 44px rgba(16, 185, 129, 0.12); }
+    .amt { font-size: 42px; font-weight: 850; margin: 8px 0; }
+    .amt span { font-size: 15px; font-weight: 600; color: var(--muted); }
+    .ul-check { list-style: none; padding: 0; margin: 16px 0 24px; flex: 1; display: flex; flex-direction: column; gap: 10px; font-size: 14.5px; color: var(--body); }
+    footer { border-top: 1px solid var(--border); background: #FFF; padding: 28px 0; text-align: center; color: var(--muted); font-size: 13.5px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="#" class="brand">
+        <span class="brand-icon" aria-hidden="true">⊞</span>
+        <span>TableMint</span>
+      </a>
+      <a href="https://loanthe4.gumroad.com/l/tablemint-pro/LAUNCH40" target="_blank" rel="noopener noreferrer" class="btn-azure">Get TableMint Pro — 40% Launch Off</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="eyebrow">Manifest V3 Chrome Side Panel • Zero Cloud Servers • Pay Once</div>
+      <h1>Export Any Web Table or Card List to <span class="grad">Native Excel (.xlsx), CSV &amp; Notion</span></h1>
+      <p class="lead">
+        Stop fighting broken copy-paste or paying monthly SaaS subscriptions just to grab web data. Detect complex HTML tables AND div-based product cards, merge multiple pages automatically, and download styled spreadsheets in 1 click.
+      </p>
+      <div class="ctas">
+        <a href="https://loanthe4.gumroad.com/l/tablemint-pro/LAUNCH40" target="_blank" rel="noopener noreferrer" class="btn-gold">Claim 40% Launch Deal ($7.20) →</a>
+        <a href="#demo" class="btn-azure">Try Live Exporter Simulator</a>
+      </div>
+    </section>
+
+    <section id="demo" class="container">
+      <div class="studio">
+        <div class="pane">
+          <h2 style="margin:0 0 6px;font-size:18px;">Click a Sample Webpage Dataset</h2>
+          <p style="margin:0 0 14px;font-size:13.5px;color:var(--muted);">Preview how TableMint cleans merged headers, preserves leading-zero SKUs, and merges paginated lists.</p>
+          <button type="button" class="sample-btn active" data-ds="saas">
+            <strong>1. B2B SaaS Directory (3 Paginated Pages Merged)</strong>
+            <div style="font-size:12.5px;color:var(--muted);">170 rows × 5 cols • Preserves SKU <code>000104</code> leading zeros</div>
+          </button>
+          <button type="button" class="sample-btn" data-ds="ecom">
+            <strong>2. E-Commerce Repeating Product Cards (No &lt;table&gt; tag!)</strong>
+            <div style="font-size:12.5px;color:var(--muted);">Auto-detected div grid + extracted product &amp; image URLs</div>
+          </button>
+        </div>
+
+        <div class="out-pane">
+          <div class="tabs" role="tablist" aria-label="Export Formats">
+            <button type="button" role="tab" id="t-md" aria-selected="true">Notion Markdown</button>
+            <button type="button" role="tab" id="t-csv" aria-selected="false">Excel CSV (UTF-8)</button>
+            <button type="button" role="tab" id="t-json" aria-selected="false">Clean JSON</button>
+          </div>
+          <pre class="sim" id="sim-out"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="pricing-grid">
+        <article class="p-card featured">
+          <strong style="color:var(--emerald-dark);font-size:12px;">MOST POPULAR • LIFETIME LICENSE</strong>
+          <h2 style="margin:6px 0 0;font-size:20px;">Personal Lifetime Pro</h2>
+          <div class="amt">$12 <span>USD one-time</span></div>
+          <ul class="ul-check">
+            <li>✓ Unlimited rows forever (removes 100-row Free cap)</li>
+            <li>✓ True Native Microsoft Excel (<code>.xlsx</code>) with frozen bold headers</li>
+            <li>✓ Multi-Page Crawler &amp; Infinite-Scroll Auto-Merger</li>
+            <li>✓ Notion/Obsidian Markdown, JSON &amp; Embedded Link URLs</li>
+            <li>✓ Up to 5 personal browsers • 100% local privacy</li>
+          </ul>
+          <a href="https://loanthe4.gumroad.com/l/tablemint-pro/LAUNCH40" target="_blank" rel="noopener noreferrer" class="btn-gold">Buy Personal Pro ($7.20 w/ LAUNCH40)</a>
+        </article>
+
+        <article class="p-card">
+          <strong style="color:var(--azure);font-size:12px;">TEAMS &amp; AGENCIES</strong>
+          <h2 style="margin:6px 0 0;font-size:20px;">Studio / Agency Pack</h2>
+          <div class="amt">$29 <span>USD one-time</span></div>
+          <ul class="ul-check">
+            <li>✓ Everything in Personal Lifetime Pro</li>
+            <li>✓ Activate across up to <strong>15 team devices/browsers</strong></li>
+            <li>✓ Commercial client research &amp; agency usage rights</li>
+            <li>✓ Full Unpacked Extension Bundle included</li>
+          </ul>
+          <a href="https://loanthe4.gumroad.com/l/tablemint-pro/LAUNCH40" target="_blank" rel="noopener noreferrer" class="btn-azure">Buy Studio Pack</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container"><strong>TableMint Pro</strong> — Local-First Web Data Exporter. Sister tool to <a href="https://huyvv533.github.io/stylemint/">StyleMint Pro</a>.</div>
+  </footer>
+
+  <script>
+    const DATA = {
+      saas: {
+        md: '| SKU | Product | Category | MRR | URL |\n| --- | --- | --- | --- | --- |\n| 000101 | CloudPulse | Analytics | $14,200 | https://cloudpulse.io |\n| 000102 | LedgerFlow | FinTech | $28,950 | https://ledgerflow.app |\n| 000103 | VectorDock | DevTools | $9,400 | https://vectordock.dev |',
+        csv: 'SKU,Product,Category,MRR,URL\r\n000101,CloudPulse,Analytics,"$14,200",https://cloudpulse.io\r\n000102,LedgerFlow,FinTech,"$28,950",https://ledgerflow.app\r\n000103,VectorDock,DevTools,"$9,400",https://vectordock.dev',
+        json: '[\n  {\n    "SKU": "000101",\n    "Product": "CloudPulse",\n    "Category": "Analytics",\n    "MRR": "$14,200",\n    "URL": "https://cloudpulse.io"\n  },\n  {\n    "SKU": "000102",\n    "Product": "LedgerFlow",\n    "Category": "FinTech",\n    "MRR": "$28,950",\n    "URL": "https://ledgerflow.app"\n  }\n]'
+      },
+      ecom: {
+        md: '| Title | Price | Rating | Product URL |\n| --- | --- | --- | --- |\n| Nordic Desk Lamp | $85.00 | 4.9 ★ (210) | https://store.example/lamp |\n| Summit Footrest | $39.00 | 4.8 ★ (145) | https://store.example/rest |',
+        csv: 'Title,Price,Rating,Product URL\r\nNordic Desk Lamp,$85.00,4.9 ★ (210),https://store.example/lamp\r\nSummit Footrest,$39.00,4.8 ★ (145),https://store.example/rest',
+        json: '[\n  {\n    "Title": "Nordic Desk Lamp",\n    "Price": "$85.00",\n    "Rating": "4.9 ★ (210)",\n    "Product URL": "https://store.example/lamp"\n  }\n]'
+      }
+    };
+    let curDs = 'saas';
+    let curFmt = 'md';
+    const out = document.getElementById('sim-out');
+    function render() { out.textContent = DATA[curDs][curFmt]; }
+    document.querySelectorAll('.sample-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        curDs = b.dataset.ds;
+        document.querySelectorAll('.sample-btn').forEach((x) => x.classList.toggle('active', x === b));
+        render();
+      });
+    });
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+    tabs.forEach((t) => {
+      t.addEventListener('click', () => {
+        curFmt = t.id.replace('t-', '');
+        tabs.forEach((x) => x.setAttribute('aria-selected', String(x === t)));
+        render();
+      });
+    });
+    render();
+  </script>
+</body>
+</html>
