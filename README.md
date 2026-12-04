@@ -18,4 +18,4 @@ With the extension installed, open its Chrome side panel on a page with a table 
 
 This repository hosts the public product page and a simulator with two built-in datasets. To run the simulator locally, download the repository, extract it and open `index.html` in your browser. The extension bundle is distributed through the product link above.
 
-[Privacy policy](https://huyvv533.github.io/tablemint/privacy.html)
+[Privacy policy](https://huyvv533.github.io/tablemint/privacy.html) · [Changelog (`v1.1.0`)](CHANGELOG.md)
